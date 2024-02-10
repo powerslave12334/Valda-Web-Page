@@ -15,10 +15,16 @@ assets/
   css/   hojas de estilo (base y extendida)
   js/    scripts del sitio
   img/   imagenes, iconografia, tipologias y video
-*.html   paginas del clon
+*.html   paginas del clon (8 paginas) + index
 ```
+
+## Paginas
+
+`index.html`, `concepto.html`, `departamentos.html`, `oficinas.html`, `amenidades.html`,
+`mapa-interactivo.html`, `contacto.html` y `aviso-de-privacidad.html`.
 
 ## Entorno
 
 - HTML, CSS y JavaScript puro (sin framework).
 - Servidor de desarrollo: cualquier estatico (`python3 -m http.server`).
+- Verificacion local: las 8 paginas responden 200 y los assets referenciados existen.
