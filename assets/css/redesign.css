@@ -1,0 +1,256 @@
+/* ============================================================
+   VALDA · Talavera vertical — sistema de identidad
+   Capa que re-skin el clon del index. Scoped bajo #valda.
+   ============================================================ */
+
+#valda {
+  /* ---- Talavera vertical tokens ---- */
+  --ink:        #0C1B28;   /* noche talavera (base)        */
+  --ink-2:      #12263B;   /* superficie elevada           */
+  --ink-3:      #1B3550;   /* superficie tocada            */
+  --cobalt:     #2A6CB8;   /* cobalto (voz principal)      */
+  --cobalt-deep:#163A63;   /* cobalto profundo             */
+  --enamel:     #F5F1E7;   /* esmalte (paneles documento)  */
+  --enamel-dim: #EAE2CF;   /* esmalte sombra               */
+  --lemon:      #E9B44C;   /* azulejo limón (único acento) */
+  --rust:       #9E5330;   /* terracota (contrapunto)      */
+
+  --on-ink:       #DDE6EE;
+  --on-ink-dim:   #8FA3B5;
+  --on-enamel:    #1A2B3A;
+  --on-enamel-dim:#5E7084;
+
+  --ff-display: "Bodoni Moda", "Times New Roman", serif;
+  --ff-body:    "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --ff-mono:    "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --shadow-1: 0 1px 0 rgba(233,180,76,.0), 0 24px 60px -30px rgba(0,0,0,.65);
+}
+/* ------------------------------------------------------------
+   1. Fondo y base
+   ------------------------------------------------------------ */
+#valda {
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--ff-body);
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+#valda h1, #valda h2, #valda h3, #valda h4 {
+  font-family: var(--ff-display);
+  color: var(--enamel);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+}
+
+#valda p { color: var(--on-ink-dim); }
+#valda a { color: inherit; }
+#valda ::selection { background: var(--lemon); color: var(--ink); }
+
+#valda :focus-visible {
+  outline: 2px solid var(--lemon);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* etiqueta mono compartida */
+#valda .mono-label {
+  font-family: var(--ff-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-ink-dim);
+}
+/* ------------------------------------------------------------
+   2. Header / navegación
+   ------------------------------------------------------------ */
+#valda header.fixed-top {
+  background: linear-gradient(180deg, rgba(12,27,40,.92), rgba(12,27,40,.0));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(233,180,76,.14);
+}
+
+#valda .navbar { min-height: 76px; }
+
+#valda .nav-link {
+  font-family: var(--ff-body);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-ink-dim) !important;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color .25s ease, border-color .25s ease;
+}
+
+#valda .nav-link:hover,
+#valda .nav-link:focus {
+  color: var(--lemon) !important;
+  border-bottom-color: var(--lemon);
+}
+
+#valda .logo img { filter: brightness(0) invert(1) saturate(0) brightness(1.9); }
+/* ------------------------------------------------------------
+   3. Hero — la tesis
+   ------------------------------------------------------------ */
+#valda .main-carousel {
+  position: relative;
+  overflow: hidden;
+}
+#valda .main-carousel,
+#valda #carouselExampleIndicators,
+#valda .carousel-inner {
+  height: 100vh;
+  min-height: 620px;
+}
+
+#valda .fullscreen-bg { position: absolute; inset: 0; z-index: 0; }
+#valda .fullscreen-bg__video { object-fit: cover; width: 100%; height: 100%; }
+
+#valda .main-carousel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(12,27,40,.45) 0%, rgba(12,27,40,.12) 42%, rgba(12,27,40,.82) 100%),
+    linear-gradient(90deg, rgba(12,27,40,.55), rgba(12,27,40,.0) 55%);
+  pointer-events: none;
+}
+
+/* lockup sobre el video */
+#valda .hero-lockup {
+  position: absolute;
+  z-index: 5;
+  left: clamp(20px, 6vw, 96px);
+  right: clamp(20px, 6vw, 96px);
+  bottom: clamp(40px, 9vh, 96px);
+  max-width: 760px;
+}
+
+#valda .hero-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lemon);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+#valda .hero-eyebrow::before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: var(--lemon);
+  display: inline-block;
+}
+
+#valda .hero-title {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: clamp(2.9rem, 8.4vw, 6.6rem);
+  color: var(--enamel);
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  margin: 0 0 1.2rem;
+}
+#valda .hero-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--lemon);
+}
+
+#valda .hero-sub {
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  color: var(--on-ink);
+  max-width: 46ch;
+  margin: 0 0 2rem;
+}
+
+/* acciones */
+#valda .cta-valda {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--ff-body);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--lemon);
+  padding: 1.05rem 2rem 1.05rem 2.1rem;
+  border: 1px solid var(--lemon);
+  border-radius: 2px;
+  transition: background .28s ease, color .28s ease, border-color .28s ease;
+}
+#valda .cta-valda:hover,
+#valda .cta-valda:focus {
+  background: transparent;
+  color: var(--lemon);
+}
+#valda .cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--ff-body);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-ink);
+  padding: 1.05rem 1.6rem;
+  border: 1px solid rgba(221,230,238,.35);
+  border-radius: 2px;
+  transition: border-color .28s ease, color .28s ease;
+}
+#valda .cta-ghost:hover,
+#valda .cta-ghost:focus { border-color: var(--lemon); color: var(--lemon); }
+#valda .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+
+#valda .hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(221,230,238,.18);
+}
+#valda .hero-meta span { font-family: var(--ff-mono); font-size: 0.72rem; letter-spacing: .08em; color: var(--on-ink-dim); }
+#valda .hero-meta b { font-family: var(--ff-mono); font-weight: 500; color: var(--enamel); }
+/* ------------------------------------------------------------
+   14. Entrada + movimiento (orquestado)
+   ------------------------------------------------------------ */
+@keyframes valda-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#valda .hero-lockup > * { opacity: 0; animation: valda-rise .8s cubic-bezier(.2,.7,.3,1) forwards; }
+#valda .hero-eyebrow  { animation-delay: .12s; }
+#valda .hero-title    { animation-delay: .24s; }
+#valda .hero-sub      { animation-delay: .38s; }
+#valda .hero-actions  { animation-delay: .5s; }
+#valda .hero-meta     { animation-delay: .62s; }
+/* ------------------------------------------------------------
+   15. Escritorio ancho: activar rail + ajustes
+   ------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  #valda .tower-rail { display: flex; }
+  #valda .tower-mini { display: none; }
+  #valda .level-tag { left: 56px; }
+  #valda .main-carousel,
+  #valda .carousel-inner { height: 100vh; }
+}
+
+@media (max-width: 1023.98px) {
+  #valda .tower-rail { display: none; }
+  #valda .tower-mini { display: block; }
+  #valda .level-tag { position: static; margin-bottom: 1.5rem; }
+  #valda .hero-title { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+}
