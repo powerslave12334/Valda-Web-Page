@@ -254,3 +254,129 @@
   #valda .level-tag { position: static; margin-bottom: 1.5rem; }
   #valda .hero-title { font-size: clamp(2.4rem, 11vw, 3.6rem); }
 }
+
+/* ------------------------------------------------------------
+   4. Rail-torre (firma) — ≥1024px
+   ------------------------------------------------------------ */
+#valda .tower-rail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 56px;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+#valda .tower-rail__inner {
+  position: relative;
+  height: 64vh;
+  width: 1px;
+  background: rgba(143,163,181,.35);
+}
+#valda .tower-rail__tick {
+  position: absolute;
+  left: 0;
+  width: 7px;
+  height: 1px;
+  background: rgba(221,230,238,.45);
+}
+#valda .tower-rail__tick span {
+  position: absolute;
+  left: 14px;
+  top: -0.45em;
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: .06em;
+  color: var(--on-ink-dim);
+  white-space: nowrap;
+}
+#valda .tower-rail__cab {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  background: var(--lemon);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(233,180,76,.16);
+  will-change: transform;
+}
+#valda .tower-rail__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(64vh + 18px);
+  text-align: center;
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--lemon);
+  transform: rotate(0);
+}
+
+/* móvil: indicador compacto arriba-derecha */
+#valda .tower-mini {
+  position: fixed;
+  top: 84px;
+  right: 18px;
+  z-index: 39;
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--lemon);
+  background: rgba(12,27,40,.72);
+  border: 1px solid rgba(233,180,76,.3);
+  padding: 0.45rem 0.7rem;
+  border-radius: 2px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   5. Sistema de niveles (secciones)
+   ------------------------------------------------------------ */
+#valda .level {
+  position: relative;
+}
+
+#valda .level-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--ff-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lemon);
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(233,180,76,.32);
+  border-radius: 2px;
+  background: rgba(12,27,40,.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+#valda .level-tag::before { content: "●"; font-size: 0.5rem; color: var(--lemon); }
+
+/* encabezado de sección */
+#valda .level-head {
+  max-width: 780px;
+}
+#valda .level-head h2 {
+  font-size: clamp(2rem, 4.6vw, 3.3rem);
+  color: var(--enamel);
+  margin: 0.4rem 0 1rem;
+}
+#valda .level-head p {
+  font-size: 1.05rem;
+  color: var(--on-ink-dim);
+  max-width: 52ch;
+}
