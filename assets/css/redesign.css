@@ -380,3 +380,170 @@
   color: var(--on-ink-dim);
   max-width: 52ch;
 }
+
+/* ------------------------------------------------------------
+   6. Sección "FOR BOLD · CITY LIVING" -> nivel concepto
+   ------------------------------------------------------------ */
+#valda .level-concept {
+  padding: clamp(90px, 14vw, 150px) 0;
+}
+
+#valda .level-concept .font-AuMO,
+#valda .level-concept .font-Au {
+  font-family: var(--ff-display) !important;
+  font-weight: 600;
+  color: var(--enamel);
+  text-transform: uppercase;
+}
+#valda .level-concept .font-AuMO { font-size: clamp(1.6rem, 3vw, 2.2rem); font-style: italic; color: var(--lemon); }
+#valda .level-concept .font-Au { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; }
+#valda .level-concept p { color: var(--on-ink-dim); }
+#valda .level-concept p b { color: var(--enamel); font-weight: 600; }
+
+#valda .img-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+#valda .img-frame img { filter: saturate(.92) contrast(1.04); }
+#valda .img-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(233,180,76,.22);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   7. Franja declarativa (parallax) -> cita
+   ------------------------------------------------------------ */
+#valda .bg-parallax { background-attachment: scroll; }
+#valda .bg-parallax .font-flat {
+  font-family: var(--ff-display) !important;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  color: var(--enamel);
+}
+#valda .bg-parallax .text-green { color: var(--lemon) !important; }
+
+/* ------------------------------------------------------------
+   8. Mosaico infobox -> nivel de vida (amenidades previa)
+   ------------------------------------------------------------ */
+#valda .level-infobox { background: var(--ink-2); }
+#valda .infobox img {
+  width: 100%;
+  height: clamp(180px, 26vw, 260px);
+  object-fit: cover;
+  border-radius: 2px;
+  filter: saturate(.9);
+}
+
+/* ------------------------------------------------------------
+   9. Amenidades (sky & bienestar) — panel ink
+   ------------------------------------------------------------ */
+#valda .level-sky { background: var(--ink-2); border-top: 1px solid rgba(233,180,76,.14); border-bottom: 1px solid rgba(233,180,76,.14); }
+#valda .level-sky .font-Hel,
+#valda .level-sky h1.text-green { font-family: var(--ff-display) !important; color: var(--enamel) !important; font-size: clamp(2rem,4.4vw,3.2rem); text-transform: none; }
+#valda .level-sky ul { list-style: none; padding: 0; }
+#valda .level-sky ul li {
+  font-family: var(--ff-body);
+  font-size: 0.9rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--on-ink);
+  padding: 0.65rem 0 0.65rem 1.4rem;
+  position: relative;
+  border-bottom: 1px solid rgba(221,230,238,.08);
+}
+#valda .level-sky ul li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  font-size: 0.55rem;
+  color: var(--lemon);
+}
+
+/* muro de láminas (grow) */
+#valda .level-sky .grow {
+  height: clamp(220px, 30vh, 300px);
+  width: 100%;
+  margin: 0 0 1rem 0;
+  float: none;
+  border-radius: 2px;
+  padding: 0;
+  display: block;
+  position: relative;
+  transition: transform .5s ease;
+}
+#valda .level-sky .grow:hover { transform: translateY(-6px); }
+#valda .level-sky .grow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(12,27,40,.78));
+}
+#valda .grow-caption {
+  position: absolute;
+  z-index: 2;
+  left: 0; right: 0; bottom: 0;
+  padding: 1.1rem 1.2rem;
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--enamel);
+}
+
+/* ------------------------------------------------------------
+   10. Tipologías — panel esmalte (láminas de arquitectura)
+   ------------------------------------------------------------ */
+#valda .level-tipologias {
+  background: var(--enamel);
+  color: var(--on-enamel);
+  border-radius: 0;
+}
+#valda .level-tipologias .title-animated,
+#valda .level-tipologias .subtitle {
+  font-family: var(--ff-display) !important;
+  color: var(--on-enamel) !important;
+  font-weight: 600;
+}
+#valda .level-tipologias .subtitle span { color: var(--on-enamel); font-weight: 400; font-size: clamp(1.1rem,2vw,1.4rem); }
+#valda .level-tipologias .subtitle b { color: var(--cobalt-deep); font-weight: 600; }
+#valda .level-tipologias .button-1 { color: var(--cobalt-deep); border-color: var(--cobalt-deep); }
+#valda .level-tipologias .button-1:hover { background: var(--cobalt-deep); color: var(--enamel); }
+
+/* tarjetas tipología */
+#valda .level-tipologias .card-department {
+  background: var(--enamel) !important;
+  border: 1px solid rgba(26,43,58,.14);
+  box-shadow: var(--shadow-1);
+  margin-bottom: 2.5rem;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+#valda .level-tipologias .card-department:hover { transform: translateY(-6px); box-shadow: 0 30px 70px -34px rgba(12,27,40,.5); }
+#valda .level-tipologias .card-department h3 {
+  font-family: var(--ff-display) !important;
+  font-weight: 600;
+  background: var(--cobalt-deep) !important;
+  color: var(--enamel) !important;
+  font-size: 1.5rem;
+  letter-spacing: .02em;
+  margin: 0;
+  padding: 1.1rem;
+}
+#valda .level-tipologias .card-department p.text-center b {
+  font-family: var(--ff-mono);
+  font-weight: 500;
+  color: var(--rust);
+  font-size: 1.02rem;
+}
+#valda .level-tipologias .card-department .bg-blueL,
+#valda .level-tipologias .card-department .pt-5.pb-5.bg-blueL {
+  background: #ECE6D6 !important;
+}
+#valda .level-tipologias .card-department .card-footer { background: transparent; border-top: 1px solid rgba(26,43,58,.1); }
+#valda .level-tipologias .card-icon { font-family: var(--ff-body); color: var(--on-enamel-dim); font-size: 0.9rem; }
+#valda .level-tipologias .card-icon img { display: none; }
+#valda .level-tipologias .card-icon span::before { content: "— "; color: var(--cobalt); }
