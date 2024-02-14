@@ -547,3 +547,123 @@
 #valda .level-tipologias .card-icon { font-family: var(--ff-body); color: var(--on-enamel-dim); font-size: 0.9rem; }
 #valda .level-tipologias .card-icon img { display: none; }
 #valda .level-tipologias .card-icon span::before { content: "— "; color: var(--cobalt); }
+
+/* ------------------------------------------------------------
+   11. Franja "Home is valda" + registro (form)
+   ------------------------------------------------------------ */
+#valda .bg-parallax2 .font-AuMO {
+  font-family: var(--ff-display) !important;
+  font-weight: 600;
+  color: var(--enamel);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+
+#valda .level-registro { background: var(--enamel); color: var(--on-enamel); }
+#valda .level-registro .custom-h3,
+#valda .level-registro h3 {
+  font-family: var(--ff-display) !important;
+  color: var(--on-enamel) !important;
+  font-weight: 600;
+  text-transform: none;
+}
+#valda .level-registro .custom-h3 .font-HelBO { font-family: var(--ff-display) !important; font-style: italic; color: var(--rust); }
+
+#valda .level-registro label {
+  font-family: var(--ff-body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--on-enamel-dim);
+}
+#valda .level-registro .form-control {
+  font-family: var(--ff-body);
+  color: var(--on-enamel);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(26,43,58,.28);
+  border-radius: 0;
+  padding: 0.5rem 0;
+  height: auto;
+}
+#valda .level-registro .form-control:focus { border-color: var(--cobalt); box-shadow: none; }
+#valda .level-registro select.form-control { border: 1px solid rgba(26,43,58,.28); padding: 0.6rem 0.8rem; }
+
+#valda .form-ok {
+  font-family: var(--ff-body);
+  color: var(--cobalt-deep);
+  background: rgba(42,108,184,.1);
+  border: 1px solid rgba(42,108,184,.3);
+  padding: 1rem 1.2rem;
+  border-radius: 2px;
+  font-weight: 500;
+}
+
+/* unificar botones heredados */
+#valda .button-2, #valda .button-3, #valda .button-3bf,
+#valda .button-4, #valda .button-5 {
+  font-family: var(--ff-body) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--enamel) !important;
+  background: transparent !important;
+  border: 1px solid var(--cobalt);
+  border-radius: 2px;
+  padding: 0.9rem 1.9rem;
+  transition: background .28s ease, color .28s ease, border-color .28s ease;
+}
+#valda .button-2:hover, #valda .button-3:hover, #valda .button-3bf:hover,
+#valda .button-4:hover, #valda .button-5:hover {
+  background: var(--cobalt) !important;
+  color: var(--enamel) !important;
+}
+
+/* ------------------------------------------------------------
+   12. Ubicación — Ángelopolis
+   ------------------------------------------------------------ */
+#valda .level-ubicacion .bg-green { background: var(--cobalt-deep) !important; color: var(--on-ink); }
+#valda .level-ubicacion .bg-green p { color: var(--lemon) !important; font-family: var(--ff-mono); letter-spacing: .14em; font-size: 0.8rem; }
+#valda .level-ubicacion .bg-green ol { color: var(--on-ink); padding-left: 1.2rem; }
+#valda .level-ubicacion .bg-green li { padding: 0.28rem 0; font-size: 0.95rem; }
+#valda .level-ubicacion .bg-green .text-golden { color: var(--lemon) !important; }
+#valda .level-ubicacion img { width: 100%; object-fit: cover; height: 100%; }
+
+#valda .location {
+  background: var(--ink-2);
+  border-top: 1px solid rgba(233,180,76,.14);
+}
+#valda .location-card { background: rgba(12,27,40,.82); padding: 0.9rem 1rem 1rem; border-left: 2px solid var(--lemon); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+#valda .location-title { font-family: var(--ff-display); font-size: 1.05rem; color: var(--enamel); margin: .4rem 0; }
+#valda .location-text { font-family: var(--ff-body); font-size: .8rem; color: var(--on-ink-dim); }
+
+/* ------------------------------------------------------------
+   13. Footer
+   ------------------------------------------------------------ */
+#valda footer { background: #081420; border-top: 1px solid rgba(233,180,76,.18); }
+#valda footer h3 {
+  font-family: var(--ff-body) !important;
+  font-size: 0.78rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--lemon);
+  font-weight: 600;
+}
+#valda footer .footer-contact span.brown-color { color: var(--on-ink) !important; }
+#valda footer .sitemap a { color: var(--on-ink-dim); transition: color .2s ease; }
+#valda footer .sitemap a:hover { color: var(--lemon); }
+#valda footer .social-bottom a {
+  color: var(--on-ink-dim);
+  border: 1px solid rgba(221,230,238,.2);
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  margin-right: 0.8rem;
+  transition: color .25s ease, border-color .25s ease;
+}
+#valda footer .social-bottom a:hover { color: var(--lemon); border-color: var(--lemon); }
+#valda .copy { color: var(--on-ink-dim); }
+#valda .copy a { color: var(--lemon); }
