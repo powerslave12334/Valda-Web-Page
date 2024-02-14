@@ -1,529 +1,290 @@
-/* ============================================================
-   VALDA · Talavera vertical — sistema de identidad
-   Capa que re-skin el clon del index. Scoped bajo #valda.
-   ============================================================ */
-
-#valda {
-  /* ---- Talavera vertical tokens ---- */
-  --ink:        #0C1B28;   /* noche talavera (base)        */
-  --ink-2:      #12263B;   /* superficie elevada           */
-  --ink-3:      #1B3550;   /* superficie tocada            */
-  --cobalt:     #2A6CB8;   /* cobalto (voz principal)      */
-  --cobalt-deep:#163A63;   /* cobalto profundo             */
-  --enamel:     #F5F1E7;   /* esmalte (paneles documento)  */
-  --enamel-dim: #EAE2CF;   /* esmalte sombra               */
-  --lemon:      #E9B44C;   /* azulejo limón (único acento) */
-  --rust:       #9E5330;   /* terracota (contrapunto)      */
-
-  --on-ink:       #DDE6EE;
-  --on-ink-dim:   #8FA3B5;
-  --on-enamel:    #1A2B3A;
-  --on-enamel-dim:#5E7084;
-
-  --ff-display: "Bodoni Moda", "Times New Roman", serif;
-  --ff-body:    "Barlow", "Helvetica Neue", Arial, sans-serif;
-  --ff-mono:    "IBM Plex Mono", ui-monospace, Menlo, monospace;
-
-  --shadow-1: 0 1px 0 rgba(233,180,76,.0), 0 24px 60px -30px rgba(0,0,0,.65);
-}
 /* ------------------------------------------------------------
-   1. Fondo y base
+   16. Sub-páginas — sistema compartido del resto del clon
+   (activa solo con <body id="valda" class="sub">)
    ------------------------------------------------------------ */
-#valda {
-  background: var(--ink);
-  color: var(--on-ink);
-  font-family: var(--ff-body);
-  font-weight: 400;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
-
-#valda h1, #valda h2, #valda h3, #valda h4 {
-  font-family: var(--ff-display);
-  color: var(--enamel);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: 0.01em;
-}
-
-#valda p { color: var(--on-ink-dim); }
-#valda a { color: inherit; }
-#valda ::selection { background: var(--lemon); color: var(--ink); }
-
-#valda :focus-visible {
-  outline: 2px solid var(--lemon);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* etiqueta mono compartida */
-#valda .mono-label {
-  font-family: var(--ff-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--on-ink-dim);
-}
-/* ------------------------------------------------------------
-   2. Header / navegación
-   ------------------------------------------------------------ */
-#valda header.fixed-top {
-  background: linear-gradient(180deg, rgba(12,27,40,.92), rgba(12,27,40,.0));
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(233,180,76,.14);
-}
-
-#valda .navbar { min-height: 76px; }
-
-#valda .nav-link {
-  font-family: var(--ff-body);
-  font-weight: 500;
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--on-ink-dim) !important;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid transparent;
-  transition: color .25s ease, border-color .25s ease;
-}
-
-#valda .nav-link:hover,
-#valda .nav-link:focus {
-  color: var(--lemon) !important;
-  border-bottom-color: var(--lemon);
-}
-
-#valda .logo img { filter: brightness(0) invert(1) saturate(0) brightness(1.9); }
-/* ------------------------------------------------------------
-   3. Hero — la tesis
-   ------------------------------------------------------------ */
-#valda .main-carousel {
+#valda.sub .container p { color: var(--on-ink); }
+#valda.sub .container .text-justify { color: var(--on-ink); }
+/* hero de página — reemplaza el .header-page heredado */
+#valda.sub .header-page {
   position: relative;
-  overflow: hidden;
+  height: min(58vh, 520px);
+  min-height: 360px;
+  margin: 0 0 4.5rem;
+  padding: 0 clamp(20px, 6vw, 96px) clamp(44px, 8vh, 84px);
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center 42%;
+  background-color: var(--cobalt-deep) !important;
 }
-#valda .main-carousel,
-#valda #carouselExampleIndicators,
-#valda .carousel-inner {
-  height: 100vh;
-  min-height: 620px;
-}
-
-#valda .fullscreen-bg { position: absolute; inset: 0; z-index: 0; }
-#valda .fullscreen-bg__video { object-fit: cover; width: 100%; height: 100%; }
-
-#valda .main-carousel::after {
+#valda.sub .header-page::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(12,27,40,.45) 0%, rgba(12,27,40,.12) 42%, rgba(12,27,40,.82) 100%),
-    linear-gradient(90deg, rgba(12,27,40,.55), rgba(12,27,40,.0) 55%);
-  pointer-events: none;
+    linear-gradient(180deg, rgba(12,27,40,.68) 0%, rgba(12,27,40,.16) 46%, rgba(12,27,40,.94) 100%),
+    linear-gradient(90deg, rgba(12,27,40,.34), rgba(12,27,40,0) 58%);
 }
-
-/* lockup sobre el video */
-#valda .hero-lockup {
-  position: absolute;
-  z-index: 5;
-  left: clamp(20px, 6vw, 96px);
-  right: clamp(20px, 6vw, 96px);
-  bottom: clamp(40px, 9vh, 96px);
-  max-width: 760px;
-}
-
-#valda .hero-eyebrow {
-  font-family: var(--ff-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--lemon);
+#valda.sub .page-hero__inner { position: relative; z-index: 2; max-width: 860px; }
+#valda.sub .page-hero__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 1.4rem;
+  gap: .9rem;
+  font-family: var(--ff-mono);
+  font-size: .75rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--lemon);
+  margin-bottom: 1.1rem;
 }
-#valda .hero-eyebrow::before {
-  content: "";
-  width: 44px;
-  height: 1px;
-  background: var(--lemon);
-  display: inline-block;
-}
-
-#valda .hero-title {
+#valda.sub .page-hero__eyebrow::before { content: ""; width: 44px; height: 1px; background: var(--lemon); }
+#valda.sub .page-hero__title {
   font-family: var(--ff-display);
   font-weight: 700;
-  font-size: clamp(2.9rem, 8.4vw, 6.6rem);
+  font-size: clamp(2.5rem, 7vw, 5rem);
   color: var(--enamel);
-  line-height: 0.98;
-  letter-spacing: 0.005em;
-  margin: 0 0 1.2rem;
+  line-height: .98;
+  margin: 0 0 .9rem;
+  text-transform: none;
 }
-#valda .hero-title em {
-  font-style: italic;
-  font-weight: 500;
-  color: var(--lemon);
-}
-
-#valda .hero-sub {
-  font-size: clamp(1rem, 1.6vw, 1.18rem);
-  color: var(--on-ink);
-  max-width: 46ch;
-  margin: 0 0 2rem;
-}
-
-/* acciones */
-#valda .cta-valda {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  font-family: var(--ff-body);
-  font-weight: 600;
-  font-size: 0.8125rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink);
-  background: var(--lemon);
-  padding: 1.05rem 2rem 1.05rem 2.1rem;
-  border: 1px solid var(--lemon);
-  border-radius: 2px;
-  transition: background .28s ease, color .28s ease, border-color .28s ease;
-}
-#valda .cta-valda:hover,
-#valda .cta-valda:focus {
-  background: transparent;
-  color: var(--lemon);
-}
-#valda .cta-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--ff-body);
-  font-weight: 500;
-  font-size: 0.8125rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--on-ink);
-  padding: 1.05rem 1.6rem;
-  border: 1px solid rgba(221,230,238,.35);
-  border-radius: 2px;
-  transition: border-color .28s ease, color .28s ease;
-}
-#valda .cta-ghost:hover,
-#valda .cta-ghost:focus { border-color: var(--lemon); color: var(--lemon); }
-#valda .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
-
-#valda .hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.4rem;
-  margin-top: 2.4rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid rgba(221,230,238,.18);
-}
-#valda .hero-meta span { font-family: var(--ff-mono); font-size: 0.72rem; letter-spacing: .08em; color: var(--on-ink-dim); }
-#valda .hero-meta b { font-family: var(--ff-mono); font-weight: 500; color: var(--enamel); }
-/* ------------------------------------------------------------
-   14. Entrada + movimiento (orquestado)
-   ------------------------------------------------------------ */
-@keyframes valda-rise {
-  from { opacity: 0; transform: translateY(26px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-#valda .hero-lockup > * { opacity: 0; animation: valda-rise .8s cubic-bezier(.2,.7,.3,1) forwards; }
-#valda .hero-eyebrow  { animation-delay: .12s; }
-#valda .hero-title    { animation-delay: .24s; }
-#valda .hero-sub      { animation-delay: .38s; }
-#valda .hero-actions  { animation-delay: .5s; }
-#valda .hero-meta     { animation-delay: .62s; }
-/* ------------------------------------------------------------
-   15. Escritorio ancho: activar rail + ajustes
-   ------------------------------------------------------------ */
-@media (min-width: 1024px) {
-  #valda .tower-rail { display: flex; }
-  #valda .tower-mini { display: none; }
-  #valda .level-tag { left: 56px; }
-  #valda .main-carousel,
-  #valda .carousel-inner { height: 100vh; }
-}
-
-@media (max-width: 1023.98px) {
-  #valda .tower-rail { display: none; }
-  #valda .tower-mini { display: block; }
-  #valda .level-tag { position: static; margin-bottom: 1.5rem; }
-  #valda .hero-title { font-size: clamp(2.4rem, 11vw, 3.6rem); }
-}
-
-/* ------------------------------------------------------------
-   4. Rail-torre (firma) — ≥1024px
-   ------------------------------------------------------------ */
-#valda .tower-rail {
-  position: fixed;
-  left: 0;
-  top: 0;
-  height: 100vh;
-  width: 56px;
-  z-index: 40;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-#valda .tower-rail__inner {
-  position: relative;
-  height: 64vh;
-  width: 1px;
-  background: rgba(143,163,181,.35);
-}
-#valda .tower-rail__tick {
-  position: absolute;
-  left: 0;
-  width: 7px;
-  height: 1px;
-  background: rgba(221,230,238,.45);
-}
-#valda .tower-rail__tick span {
-  position: absolute;
-  left: 14px;
-  top: -0.45em;
+#valda.sub .page-hero__title em { font-style: italic; font-weight: 500; color: var(--lemon); }
+#valda.sub .page-hero__crumb {
   font-family: var(--ff-mono);
-  font-size: 0.6rem;
-  letter-spacing: .06em;
-  color: var(--on-ink-dim);
-  white-space: nowrap;
-}
-#valda .tower-rail__cab {
-  position: absolute;
-  left: 50%;
-  width: 9px;
-  height: 9px;
-  margin-left: -4.5px;
-  background: var(--lemon);
-  border-radius: 50%;
-  box-shadow: 0 0 0 5px rgba(233,180,76,.16);
-  will-change: transform;
-}
-#valda .tower-rail__name {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(64vh + 18px);
-  text-align: center;
-  font-family: var(--ff-mono);
-  font-size: 0.6rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--lemon);
-  transform: rotate(0);
-}
-
-/* móvil: indicador compacto arriba-derecha */
-#valda .tower-mini {
-  position: fixed;
-  top: 84px;
-  right: 18px;
-  z-index: 39;
-  font-family: var(--ff-mono);
-  font-size: 0.62rem;
+  font-size: .66rem;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--lemon);
-  background: rgba(12,27,40,.72);
-  border: 1px solid rgba(233,180,76,.3);
-  padding: 0.45rem 0.7rem;
-  border-radius: 2px;
-  backdrop-filter: blur(4px);
-  pointer-events: none;
+  color: var(--on-ink-dim);
 }
+#valda.sub .page-hero__crumb a { color: var(--on-ink); text-decoration: none; }
+#valda.sub .page-hero__crumb a:hover { color: var(--lemon); }
+#valda.sub .page-hero__crumb b { color: var(--lemon); font-weight: 500; }
 
-/* ------------------------------------------------------------
-   5. Sistema de niveles (secciones)
-   ------------------------------------------------------------ */
-#valda .level {
-  position: relative;
-}
-
-#valda .level-tag {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-family: var(--ff-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--lemon);
-  padding: 0.9rem 1.1rem;
-  border: 1px solid rgba(233,180,76,.32);
-  border-radius: 2px;
-  background: rgba(12,27,40,.55);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-}
-#valda .level-tag::before { content: "●"; font-size: 0.5rem; color: var(--lemon); }
-
-/* encabezado de sección */
-#valda .level-head {
-  max-width: 780px;
-}
-#valda .level-head h2 {
+/* sección-home títulos */
+#valda.sub .section-home-1 .title-animated {
+  font-family: var(--ff-display);
+  font-weight: 600;
   font-size: clamp(2rem, 4.6vw, 3.3rem);
   color: var(--enamel);
-  margin: 0.4rem 0 1rem;
-}
-#valda .level-head p {
-  font-size: 1.05rem;
-  color: var(--on-ink-dim);
-  max-width: 52ch;
+  letter-spacing: .01em;
 }
 
-/* ------------------------------------------------------------
-   6. Sección "FOR BOLD · CITY LIVING" -> nivel concepto
-   ------------------------------------------------------------ */
-#valda .level-concept {
-  padding: clamp(90px, 14vw, 150px) 0;
-}
-
-#valda .level-concept .font-AuMO,
-#valda .level-concept .font-Au {
+/* fuentes heredadas rotas (Audrey / Helvetica) -> sistema */
+#valda.sub .font-AuMO {
   font-family: var(--ff-display) !important;
+  font-style: italic;
   font-weight: 600;
-  color: var(--enamel);
-  text-transform: uppercase;
-}
-#valda .level-concept .font-AuMO { font-size: clamp(1.6rem, 3vw, 2.2rem); font-style: italic; color: var(--lemon); }
-#valda .level-concept .font-Au { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; }
-#valda .level-concept p { color: var(--on-ink-dim); }
-#valda .level-concept p b { color: var(--enamel); font-weight: 600; }
-
-#valda .img-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 2px;
-}
-#valda .img-frame img { filter: saturate(.92) contrast(1.04); }
-#valda .img-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(233,180,76,.22);
-  pointer-events: none;
-}
-
-/* ------------------------------------------------------------
-   7. Franja declarativa (parallax) -> cita
-   ------------------------------------------------------------ */
-#valda .bg-parallax { background-attachment: scroll; }
-#valda .bg-parallax .font-flat {
-  font-family: var(--ff-display) !important;
-  font-weight: 600;
-  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
-  color: var(--enamel);
-}
-#valda .bg-parallax .text-green { color: var(--lemon) !important; }
-
-/* ------------------------------------------------------------
-   8. Mosaico infobox -> nivel de vida (amenidades previa)
-   ------------------------------------------------------------ */
-#valda .level-infobox { background: var(--ink-2); }
-#valda .infobox img {
-  width: 100%;
-  height: clamp(180px, 26vw, 260px);
-  object-fit: cover;
-  border-radius: 2px;
-  filter: saturate(.9);
-}
-
-/* ------------------------------------------------------------
-   9. Amenidades (sky & bienestar) — panel ink
-   ------------------------------------------------------------ */
-#valda .level-sky { background: var(--ink-2); border-top: 1px solid rgba(233,180,76,.14); border-bottom: 1px solid rgba(233,180,76,.14); }
-#valda .level-sky .font-Hel,
-#valda .level-sky h1.text-green { font-family: var(--ff-display) !important; color: var(--enamel) !important; font-size: clamp(2rem,4.4vw,3.2rem); text-transform: none; }
-#valda .level-sky ul { list-style: none; padding: 0; }
-#valda .level-sky ul li {
-  font-family: var(--ff-body);
-  font-size: 0.9rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--on-ink);
-  padding: 0.65rem 0 0.65rem 1.4rem;
-  position: relative;
-  border-bottom: 1px solid rgba(221,230,238,.08);
-}
-#valda .level-sky ul li::before {
-  content: "◆";
-  position: absolute;
-  left: 0;
-  top: 0.55rem;
-  font-size: 0.55rem;
   color: var(--lemon);
 }
+#valda.sub .font-AuM,
+#valda.sub .font-AuB {
+  font-family: var(--ff-display) !important;
+  font-weight: 600;
+  color: var(--enamel);
+  letter-spacing: .01em;
+}
+#valda.sub .font-Hel,
+#valda.sub .font-HelBO,
+#valda.sub .font-HelMO { font-family: var(--ff-body) !important; }
 
-/* muro de láminas (grow) */
-#valda .level-sky .grow {
-  height: clamp(220px, 30vh, 300px);
-  width: 100%;
-  margin: 0 0 1rem 0;
-  float: none;
-  border-radius: 2px;
-  padding: 0;
-  display: block;
-  position: relative;
-  transition: transform .5s ease;
+/* panel cobalto heredado (bg-green) */
+#valda.sub .bg-green {
+  background: var(--cobalt-deep) !important;
+  color: var(--on-ink);
 }
-#valda .level-sky .grow:hover { transform: translateY(-6px); }
-#valda .level-sky .grow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 30%, rgba(12,27,40,.78));
+#valda.sub .bg-green h1,
+#valda.sub .bg-green h2,
+#valda.sub .bg-green h3,
+#valda.sub .bg-green h4 { color: var(--enamel); }
+#valda.sub .bg-green p,
+#valda.sub .bg-green li { color: var(--on-ink); }
+#valda.sub .bg-green .text-blue,
+#valda.sub .bg-green b { color: var(--lemon) !important; }
+#valda.sub .bg-green .font-AuM { color: var(--lemon); }
+#valda.sub .bg-green .font-Hel, #valda.sub .bg-green .font-HelBO { color: var(--on-ink); }
+#valda.sub .bg-green .button-2,
+#valda.sub .bg-green .button-3 { border-color: var(--lemon); color: var(--lemon); }
+#valda.sub .bg-green .button-2:hover,
+#valda.sub .bg-green .button-3:hover { background: var(--lemon); color: var(--ink); }
+#valda.sub .list-concepto { font-size: 1.02rem; line-height: 2; }
+
+/* imágenes de contenido */
+#valda.sub .container .img-fluid { border-radius: 2px; }
+#valda.sub img.img-fluid:not(.logo) { box-shadow: 0 24px 60px -30px rgba(0,0,0,.6); }
+
+/* oficinas — franja declarativa */
+#valda.sub .bg-parallax .font-flat {
+  font-family: var(--ff-display) !important;
+  font-weight: 600;
+  color: var(--enamel);
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
 }
-#valda .grow-caption {
-  position: absolute;
-  z-index: 2;
-  left: 0; right: 0; bottom: 0;
-  padding: 1.1rem 1.2rem;
+#valda.sub .bg-parallax .text-green { color: var(--lemon) !important; }
+
+/* amenidades — filtros + muro */
+#valda.sub .filter__option {
   font-family: var(--ff-mono);
-  font-size: 0.68rem;
+  font-size: .68rem;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--enamel);
+  color: var(--on-ink-dim);
+  border: 1px solid rgba(221,230,238,.25);
+  border-radius: 2px;
+  padding: .55rem 1rem;
+  margin: 0 .5rem .5rem 0;
+  display: inline-block;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
 }
+#valda.sub .filter__option:hover,
+#valda.sub .filter__option--active {
+  color: var(--ink);
+  background: var(--lemon);
+  border-color: var(--lemon);
+}
+#valda.sub .project__element .slick-slide {
+  background: var(--ink-2);
+  border: 1px solid rgba(233,180,76,.16);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+#valda.sub .project__element .slick-slide img {
+  width: 100%;
+  height: clamp(200px, 26vw, 300px);
+  object-fit: cover;
+  display: block;
+}
+#valda.sub .project__element .slider-description {
+  display: block !important;
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 2.6rem 1.1rem 1rem;
+  background: linear-gradient(180deg, transparent, rgba(12,27,40,.86));
+  text-align: left;
+}
+#valda.sub .project__element .slider-description h4 {
+  font-family: var(--ff-mono);
+  font-size: .74rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--lemon);
+  margin: 0;
+  font-weight: 500;
+}
+#valda.sub .project__element .slider-description .divider { display: none; }
 
-/* ------------------------------------------------------------
-   10. Tipologías — panel esmalte (láminas de arquitectura)
-   ------------------------------------------------------------ */
-#valda .level-tipologias {
-  background: var(--enamel);
-  color: var(--on-enamel);
-  border-radius: 0;
+/* mapa interactivo */
+#valda.sub .map-separator,
+#valda.sub .map-separator2 {
+  padding: 4rem 1rem;
+  text-align: center;
+  background: var(--ink-2);
 }
-#valda .level-tipologias .title-animated,
-#valda .level-tipologias .subtitle {
+#valda.sub .map-separator h2,
+#valda.sub .map-separator2 h2 {
   font-family: var(--ff-display) !important;
-  color: var(--on-enamel) !important;
+  font-weight: 600;
+  color: var(--enamel) !important;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+#valda.sub .map-frame {
+  height: auto;
+  margin: 0 auto 4rem;
+  padding: .5rem;
+  background: var(--ink-2);
+  border: 1px solid rgba(233,180,76,.18);
+  border-radius: 2px;
+}
+#valda.sub .map-frame iframe {
+  display: block;
+  width: 100%;
+  height: min(76vh, 640px);
+  border: 0;
+}
+#valda.sub .line-vertical { display: none; }
+
+/* contacto — tarjetas + formulario */
+#valda.sub .footer-contact { color: var(--on-ink); }
+#valda.sub .footer-contact a { color: var(--on-ink); }
+#valda.sub .footer-contact .text-dark { color: var(--on-ink) !important; }
+#valda.sub .footer-contact .text-dark:hover { color: var(--lemon); }
+#valda.sub .contact-panel {
+  background: var(--ink-2);
+  border: 1px solid rgba(233,180,76,.16);
+  border-radius: 2px;
+  padding: clamp(1.6rem, 3.5vw, 2.6rem);
+}
+#valda.sub .contact-panel h3 {
+  font-family: var(--ff-display) !important;
+  color: var(--enamel);
   font-weight: 600;
 }
-#valda .level-tipologias .subtitle span { color: var(--on-enamel); font-weight: 400; font-size: clamp(1.1rem,2vw,1.4rem); }
-#valda .level-tipologias .subtitle b { color: var(--cobalt-deep); font-weight: 600; }
-#valda .level-tipologias .button-1 { color: var(--cobalt-deep); border-color: var(--cobalt-deep); }
-#valda .level-tipologias .button-1:hover { background: var(--cobalt-deep); color: var(--enamel); }
+#valda.sub .contact-panel p { color: var(--on-ink-dim); }
+#valda.sub form#contact input.form-control,
+#valda.sub form#contact select.form-control {
+  font-family: var(--ff-body);
+  color: var(--enamel);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(221,230,238,.3);
+  border-radius: 0;
+  padding: .6rem 0;
+  height: auto;
+}
+#valda.sub form#contact select.form-control {
+  color: var(--on-ink);
+  border: 1px solid rgba(221,230,238,.3);
+  padding: .6rem .8rem;
+}
+#valda.sub form#contact input.form-control:focus,
+#valda.sub form#contact select.form-control:focus { border-color: var(--lemon); box-shadow: none; }
+#valda.sub form#contact input::placeholder { color: rgba(221,230,238,.42); }
+#valda.sub form#contact label {
+  font-family: var(--ff-body);
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--on-ink-dim);
+}
+#valda.sub form#contact .invalid-feedback { color: var(--lemon); }
+#valda.sub .map iframe { border-radius: 2px; }
 
-/* tarjetas tipología */
-#valda .level-tipologias .card-department {
+/* aviso de privacidad — documento legible sobre ink */
+#valda.sub .aviso-body {
+  max-width: 900px;
+  margin: 0 auto;
+}
+#valda.sub .aviso-body p {
+  color: var(--on-ink);
+  font-size: .98rem;
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+#valda.sub .aviso-body b,
+#valda.sub .aviso-body strong { color: var(--lemon); font-weight: 600; }
+#valda.sub .aviso-body h3 {
+  color: var(--enamel);
+  border-left: 3px solid var(--lemon);
+  padding-left: 1rem;
+  margin: 2.5rem 0 1.2rem;
+}
+
+/* departamentos — tarjetas de tipología dentro del clon */
+#valda.sub .header-departamentos { background-image: url(../img/banner-depas.webp); background-position: center 28%; }
+#valda.sub .departments .card-department {
   background: var(--enamel) !important;
   border: 1px solid rgba(26,43,58,.14);
   box-shadow: var(--shadow-1);
+  border-radius: 2px;
+  overflow: hidden;
   margin-bottom: 2.5rem;
   transition: transform .35s ease, box-shadow .35s ease;
 }
-#valda .level-tipologias .card-department:hover { transform: translateY(-6px); box-shadow: 0 30px 70px -34px rgba(12,27,40,.5); }
-#valda .level-tipologias .card-department h3 {
+#valda.sub .departments .card-department:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px -34px rgba(12,27,40,.5);
+}
+#valda.sub .departments .card-department h3 {
   font-family: var(--ff-display) !important;
   font-weight: 600;
   background: var(--cobalt-deep) !important;
@@ -533,137 +294,20 @@
   margin: 0;
   padding: 1.1rem;
 }
-#valda .level-tipologias .card-department p.text-center b {
-  font-family: var(--ff-mono);
-  font-weight: 500;
-  color: var(--rust);
-  font-size: 1.02rem;
-}
-#valda .level-tipologias .card-department .bg-blueL,
-#valda .level-tipologias .card-department .pt-5.pb-5.bg-blueL {
-  background: #ECE6D6 !important;
-}
-#valda .level-tipologias .card-department .card-footer { background: transparent; border-top: 1px solid rgba(26,43,58,.1); }
-#valda .level-tipologias .card-icon { font-family: var(--ff-body); color: var(--on-enamel-dim); font-size: 0.9rem; }
-#valda .level-tipologias .card-icon img { display: none; }
-#valda .level-tipologias .card-icon span::before { content: "— "; color: var(--cobalt); }
+#valda.sub .departments .card-department .card-footer { background: transparent !important; border-top: 1px solid rgba(26,43,58,.1); }
+#valda.sub .departments .card-department .bg-blueL,
+#valda.sub .departments .card-department .pt-5.pb-5.bg-blueL { background: #ECE6D6 !important; }
+#valda.sub .departments .card-department .card-icon { font-family: var(--ff-body); color: var(--on-enamel-dim); font-size: .9rem; }
+#valda.sub .departments .card-icon img { display: none; }
+#valda.sub .departments .card-icon span::before { content: "— "; color: var(--cobalt); }
+#valda.sub .departments .card-department p b { font-family: var(--ff-mono); font-weight: 500; color: var(--rust); }
 
-/* ------------------------------------------------------------
-   11. Franja "Home is valda" + registro (form)
-   ------------------------------------------------------------ */
-#valda .bg-parallax2 .font-AuMO {
-  font-family: var(--ff-display) !important;
-  font-weight: 600;
-  color: var(--enamel);
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  text-transform: uppercase;
-  letter-spacing: .02em;
+/* reduce motion: sin animaciones, rail estático */
+@media (prefers-reduced-motion: reduce) {
+  #valda *, #valda *::before, #valda *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #valda .tower-rail__cab { transition: none; }
 }
-
-#valda .level-registro { background: var(--enamel); color: var(--on-enamel); }
-#valda .level-registro .custom-h3,
-#valda .level-registro h3 {
-  font-family: var(--ff-display) !important;
-  color: var(--on-enamel) !important;
-  font-weight: 600;
-  text-transform: none;
-}
-#valda .level-registro .custom-h3 .font-HelBO { font-family: var(--ff-display) !important; font-style: italic; color: var(--rust); }
-
-#valda .level-registro label {
-  font-family: var(--ff-body);
-  font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--on-enamel-dim);
-}
-#valda .level-registro .form-control {
-  font-family: var(--ff-body);
-  color: var(--on-enamel);
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid rgba(26,43,58,.28);
-  border-radius: 0;
-  padding: 0.5rem 0;
-  height: auto;
-}
-#valda .level-registro .form-control:focus { border-color: var(--cobalt); box-shadow: none; }
-#valda .level-registro select.form-control { border: 1px solid rgba(26,43,58,.28); padding: 0.6rem 0.8rem; }
-
-#valda .form-ok {
-  font-family: var(--ff-body);
-  color: var(--cobalt-deep);
-  background: rgba(42,108,184,.1);
-  border: 1px solid rgba(42,108,184,.3);
-  padding: 1rem 1.2rem;
-  border-radius: 2px;
-  font-weight: 500;
-}
-
-/* unificar botones heredados */
-#valda .button-2, #valda .button-3, #valda .button-3bf,
-#valda .button-4, #valda .button-5 {
-  font-family: var(--ff-body) !important;
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--enamel) !important;
-  background: transparent !important;
-  border: 1px solid var(--cobalt);
-  border-radius: 2px;
-  padding: 0.9rem 1.9rem;
-  transition: background .28s ease, color .28s ease, border-color .28s ease;
-}
-#valda .button-2:hover, #valda .button-3:hover, #valda .button-3bf:hover,
-#valda .button-4:hover, #valda .button-5:hover {
-  background: var(--cobalt) !important;
-  color: var(--enamel) !important;
-}
-
-/* ------------------------------------------------------------
-   12. Ubicación — Ángelopolis
-   ------------------------------------------------------------ */
-#valda .level-ubicacion .bg-green { background: var(--cobalt-deep) !important; color: var(--on-ink); }
-#valda .level-ubicacion .bg-green p { color: var(--lemon) !important; font-family: var(--ff-mono); letter-spacing: .14em; font-size: 0.8rem; }
-#valda .level-ubicacion .bg-green ol { color: var(--on-ink); padding-left: 1.2rem; }
-#valda .level-ubicacion .bg-green li { padding: 0.28rem 0; font-size: 0.95rem; }
-#valda .level-ubicacion .bg-green .text-golden { color: var(--lemon) !important; }
-#valda .level-ubicacion img { width: 100%; object-fit: cover; height: 100%; }
-
-#valda .location {
-  background: var(--ink-2);
-  border-top: 1px solid rgba(233,180,76,.14);
-}
-#valda .location-card { background: rgba(12,27,40,.82); padding: 0.9rem 1rem 1rem; border-left: 2px solid var(--lemon); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-#valda .location-title { font-family: var(--ff-display); font-size: 1.05rem; color: var(--enamel); margin: .4rem 0; }
-#valda .location-text { font-family: var(--ff-body); font-size: .8rem; color: var(--on-ink-dim); }
-
-/* ------------------------------------------------------------
-   13. Footer
-   ------------------------------------------------------------ */
-#valda footer { background: #081420; border-top: 1px solid rgba(233,180,76,.18); }
-#valda footer h3 {
-  font-family: var(--ff-body) !important;
-  font-size: 0.78rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--lemon);
-  font-weight: 600;
-}
-#valda footer .footer-contact span.brown-color { color: var(--on-ink) !important; }
-#valda footer .sitemap a { color: var(--on-ink-dim); transition: color .2s ease; }
-#valda footer .sitemap a:hover { color: var(--lemon); }
-#valda footer .social-bottom a {
-  color: var(--on-ink-dim);
-  border: 1px solid rgba(221,230,238,.2);
-  width: 40px; height: 40px;
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 50%;
-  margin-right: 0.8rem;
-  transition: color .25s ease, border-color .25s ease;
-}
-#valda footer .social-bottom a:hover { color: var(--lemon); border-color: var(--lemon); }
-#valda .copy { color: var(--on-ink-dim); }
-#valda .copy a { color: var(--lemon); }
