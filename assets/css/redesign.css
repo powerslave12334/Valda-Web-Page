@@ -311,3 +311,12 @@
   }
   #valda .tower-rail__cab { transition: none; }
 }
+
+#valda.sub h4, #valda.sub h5, #valda.sub h6 {
+  font-family: var(--ff-body);
+  font-weight: 500;
+  color: var(--on-ink);
+}
+#valda.sub .bg-green .font-AuM { color: var(--lemon); }
+#valda.sub .bg-green .font-Hel, #valda.sub .bg-green .font-HelBO { color: var(--on-ink); }
+#valda.sub .header-departamentos { background-image: url(../img/banner-depas.webp); background-position: center 28%; }
