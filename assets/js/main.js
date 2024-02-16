@@ -329,17 +329,15 @@ $(document).ready(function () {
 
       /* CREATE FORM */
 
-            formContact = document.getElementById('contact');
+      formContact = document.getElementById('contact');
 
 
 
       if(formContact) {
 
-          let response = document.getElementById('response');
-
-          let urlPhp = '';
-
-          createForm(formContact, response, urlPhp);
+          /* Los formularios #contact (index y contacto) tienen su propio
+             handler local (visual, sin backend). Evitamos el doble
+             envío con el createForm heredado. */
 
       }
 

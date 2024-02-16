@@ -62,3 +62,31 @@
   update();
 })();
 
+/* ============================================================
+   VALDA · forms visuales (sin backend).
+   Sustituye el flujo de send_mail.php del sitio original.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var form = document.querySelector('form#contact');
+
+  if (!form) return;
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var resp = document.querySelector('#response');
+
+    if (form.checkValidity() === false) {
+      form.classList.add('was-validated');
+      return;
+    }
+
+    if (resp) {
+      resp.innerHTML =
+        '<p class="form-ok">¡Gracias por tu interés! Un asesor te contactará en breve para agendar tu visita.</p>';
+    }
+    form.reset();
+    form.classList.remove('was-validated');
+  });
+})();
