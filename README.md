@@ -37,3 +37,11 @@ no envían datos a ningún backend.
 
 - HTML, CSS y JavaScript puro.
 - Servidor de desarrollo: `python3 -m http.server` (raíz del proyecto).
+
+
+## Validación
+
+- Servidor local: las 8 paginas responden 200 y todos los assets referenciados existen.
+- Sin errores de consola propios (los únicos avisos provienen de CDN externos
+  bloqueados en redes corporativas).
+- Responsive: desktop (con rail-torre) y móvil (con indicador compacto).
