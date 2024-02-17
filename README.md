@@ -1,30 +1,39 @@
 # Valda · Web Page
 
-Clon estático del sitio inmobiliario de la torre **Valda** (livevalda.com), frente a la
-Angelópolis sobre el Blvd. Atlixcáyotl en Puebla, México.
+Clon estático y **rediseñado** del sitio inmobiliario de la torre **Valda**
+(livevalda.com), frente a la Angelópolis sobre el Blvd. Atlixcáyotl en Puebla.
 
-## Objetivo
+## Identidad: Talavera vertical
 
-Reconstruir una réplica local del sitio para trabajarla sin dependencia del servidor
-de producción: misma narrativa, misma estructura de contenido y sus activos.
+Rediseño visual inspirado en la talavera poblana:
+
+- Noche talavera (`ink`) como base y cobalto profundo en los paneles.
+- Azulejo limón como único acento.
+- Tipografía display **Bodoni Moda** + cuerpo **Barlow** + etiquetas **IBM Plex Mono**.
+- Firma de marca: **rail-torre** a la izquierda, con un "ascensor" que marca el
+  nivel de lectura a medida que haces scroll (desktop) y un contador compacto en movil.
 
 ## Estructura
 
 ```
 assets/
-  css/   hojas de estilo (base y extendida)
-  js/    scripts del sitio
-  img/   imagenes, iconografia, tipologias y video
-*.html   paginas del clon (8 paginas) + index
+  css/
+    style-min.css       base original del clon
+    extends-min.css     utilidades heredadas
+    redesign.css        capa de identidad Talavera vertical
+  js/
+    main.js / app.js    comportamiento heredado
+    redesign.js         rail-torre + envío visual de formularios
+  img/                  imagenes, iconografia, tipologias y video
+*.html                  8 paginas del clon rediseñadas
 ```
 
-## Paginas
+## Formularios
 
-`index.html`, `concepto.html`, `departamentos.html`, `oficinas.html`, `amenidades.html`,
-`mapa-interactivo.html`, `contacto.html` y `aviso-de-privacidad.html`.
+Los formularios son 100 % front-end (visuales): validan, muestran confirmacion y
+no envían datos a ningún backend.
 
 ## Entorno
 
-- HTML, CSS y JavaScript puro (sin framework).
-- Servidor de desarrollo: cualquier estatico (`python3 -m http.server`).
-- Verificacion local: las 8 paginas responden 200 y los assets referenciados existen.
+- HTML, CSS y JavaScript puro.
+- Servidor de desarrollo: `python3 -m http.server` (raíz del proyecto).
